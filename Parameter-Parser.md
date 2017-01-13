@@ -27,7 +27,9 @@ program.exe -count C:\Windows\win.ini
     [Parameter("Counts the words in a file", "count-word", "count", "")]
     public string CountWordsInFile { get; private set; }
 ```
-## Multiple values in a parameter
+## Required Parameter
+## Optional Values
+## Multiple Values In A Parameter
 In some cases it is required that a parameter key has multiple values.
 For example:
 ```
