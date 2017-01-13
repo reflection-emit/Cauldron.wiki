@@ -4,7 +4,8 @@ The convertion extensions (ToDouble, ToFloat, ToInteger, ...) are converted usin
 ##Cauldron.XAML
 Cauldron XAML uses Cauldron.Localization to localize some of the most common words (e.g. OK, Cancel, Copy, Close...) used in GUIs. These word are translated in german, english, chinese, greek, japanese, korean, lituanian, portuguese, russian, spanish, swedish, thai and french. Feel free to add new languages or to correct existing ones.
 ##Cauldron.Localization
-The Locale class is a singleton dictionary that can be loaded with different translations from various sources. The source itself is required to implement the _ILocalizationSource_ interface. The Local class is also capable of converting numeric values to a readable string representation.
+The Locale class is a singleton dictionary that can be loaded with different translations from various sources. The source itself is required to implement the _ILocalizationSource_ interface. The Local class is also capable of converting numeric values to a readable string representation.<br/>long, int, ulong and uint are formatted using {0:#,#} format string. <br/>double, float and decimal are formatted using {0:#,#.00} format string. <br/>Enums are formatted to $"{value} - {name}".
+<br/>See [Locale.Item](https://reflection-emit.github.io/Cauldron/desktop/html/P_Cauldron_Localization_Locale_Item.htm).
 ####Example of a source implementation for a YAML source:
 ```cs
     [Component(typeof(ILocalizationSource), FactoryCreationPolicy.Singleton)]
