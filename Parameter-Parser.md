@@ -75,6 +75,22 @@ Example:
     [Parameter("Sets the food category and price", "set", "S")]
     public FoodCategoryPrice FoodCategoryAndPrice { get; private set; }
 ```
+## Checking Parameters for Values
+The Execute method provides the _ParameterParser_ instance which can return all active parameters of the current execution group.
+```cs
+    public void Execute(ParameterParser parser)
+    {
+        var parameters = parser.GetActiveParameters(this);
+        ...
+    }
+```
+_GetActiveParameters_ will return a list of property names of the active parameters. The parameters can be checked like following:
+```cs
+    if (parameters.Contains(nameof(PricesOf)))
+    {
+    }
+```
+It is also legitimate to check _boolean_ parameters directly for true or false and a _string_ for null or empty. 
 ## Error Handling
 ## Parameter Description
 ## Help Page
