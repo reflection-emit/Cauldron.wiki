@@ -28,6 +28,51 @@ program.exe -count C:\Windows\win.ini
     public string CountWordsInFile { get; private set; }
 ```
 ## Multiple values in a parameter
+In some cases it is required that a parameter key has multiple values.
+For example:
+```
+program.exe -set hotdog food 66.90
+```
+There are currently two ways of solving this problem.
+### Property Return Type As Array
+If the parser detects an array in the property return type, it will split the values using space as delimeter.<br/>
+Example:
+```cs
+    [Parameter("Sets the food category and price", "set", "S")]
+    public string[] FoodCategoryAndPrice { get; private set; }
+```
+The resulting array is:
+```cs
+    FoodCategoryAndPrice[0] // hotdog
+    FoodCategoryAndPrice[1] // food
+    FoodCategoryAndPrice[2] // 66.90
+```
+### Implicit / Explicit convertion
+The parser uses the [Cauldron.Cores Convert extension method](https://reflection-emit.github.io/Cauldron/desktop/html/M_Cauldron_Core_Extensions_ExtensionsConvertions_Convert_3.htm) which means that it will try to invoke the implicit or explicit operator if the proper parameters are found.<br/>
+Example:
+```cs
+    public sealed class FoodCategoryPrice
+    {
+        public string Category { get; set; }
+        public string Food { get; set; }
+        public double Price { get; set; }
+
+        public static explicit operator FoodCategoryPrice(string value)
+        {
+             var splittedValue = value.Split(' ');
+             return new FoodCategoryPrice 
+             { 
+                 Food = splittedValue[0], 
+                 Category = splittedValue[1], 
+                 Price = splittedValue[2].ToDoubleUS() 
+             };
+        }
+    }
+```
+```cs
+    [Parameter("Sets the food category and price", "set", "S")]
+    public FoodCategoryPrice FoodCategoryAndPrice { get; private set; }
+```
 ## Help Page
 ## Error Handling
 ## Localization
