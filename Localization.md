@@ -1,4 +1,3 @@
-#Localization
 ##Cauldron.Core
 The convertion extensions (ToDouble, ToFloat, ToInteger, ...) are converted using the _CurrentCulture_ in .NET Desktop _Windows.System.UserProfile.GlobalizationPreferences.Languages[0]_ in UWP by default. There are also a built-in en-US formatted versions of the convertion extensions (ToDoubleUS, ToFloatUS, ...).
 ##Cauldron.XAML
