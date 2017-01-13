@@ -75,7 +75,8 @@ Example:
     [Parameter("Sets the food category and price", "set", "S")]
     public FoodCategoryPrice FoodCategoryAndPrice { get; private set; }
 ```
-## Help Page
 ## Error Handling
+## Parameter Description
+## Help Page
 ## Localization
 ## Example
