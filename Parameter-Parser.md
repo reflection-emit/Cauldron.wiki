@@ -153,6 +153,19 @@ The following is a typical implementation of the static Main Method.
     }
 ```
 ## Parameter Description
+The parameter description should contain usage explanation and usage examples. Examples and explanation typically starts with the program name and the involved parameter. Writing these strings directly in the description could lead to inconsistency if the parameter key or the program name is changed.<br/>
+To encounter this problem the description has 4 tags that are replaced by the following:
+```
+$ux$ - Replaced by \n!!USAGE EXAMPLE: executableName -parameterKey
+$mm$ - Replaced by \n!!executableName -parameterKey
+$me$ - Replaced by executableName
+$pm$ - Replaced by parameterKey
+```
+A description paragraph can be highlighted by adding _!!_ at the beginning of the line.
+```
+[Parameter("Removes the scheduled task if exist.\n!!Be careful!", "remove-task", "R")]
+```
+
 ## Help Page
 ## Localization
 ## Example
