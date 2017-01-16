@@ -105,7 +105,36 @@ _GetActiveParameters_ will return a list of property names of the active paramet
     }
 ```
 It is also legitimate to check _boolean_ parameters directly for true or false and a _string_ for null or empty. 
-## Error Handling
+## Exceptions
+The parameter parser's execute method could raise the following exceptions:
+- _RequiredParametersMissingException_ - Raised if the execution group is marked _active_ and one of its required parameter is not set.
+- _RequiredValuesMissingException_ - Raised if a parameter is called, but no value is passed.
+- _UnknownParameterException_ - Raised if an unknown parameter is passed.
+<br/><br/>
+The following is a typical implementation of the static Main Method.
+```cs
+    public static void Main(string[] args)
+    {
+        var parser = new ParameterParser(new MainExecutionGroup(), new InstallationExecutionGroup());
+        parser.DescriptionColor = ConsoleColor.Cyan;
+
+        try
+        {
+            parser.Parse(args);
+            if (!parser.Execute())
+                parser.ShowHelp();
+        }
+        catch (Exception e)
+        {
+           Console.ForegroundColor = ConsoleColor.Red;
+           Console.WriteLine(e.Message);
+        }
+        finally
+        {
+            Console.ResetColor();
+        }
+    }
+```
 ## Parameter Description
 ## Help Page
 ## Localization
