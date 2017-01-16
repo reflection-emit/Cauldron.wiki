@@ -42,14 +42,28 @@ program.exe -count C:\Windows\win.ini
     public string CountWordsInFile { get; private set; }
 ```
 ## Required Parameter
+Required parameters are parameters that has to be set if the associated execution group is marked _active_.
 ## Optional Values
+Optional values are parameters that can be called with or without a value. The program's behaviour can be different in each case.<br/>
+For example:
+```
+program.exe -mode
+```
+The program could output the value of mode.
+```
+Mode is True
+```
+If the mode parameter is called with a value, then the program could set the value.
+```
+program.exe -mode false
+Mode is False
+```
 ## Multiple Values In A Parameter
 In some cases it is required that a parameter key has multiple values.
 For example:
 ```
 program.exe -set hotdog food 66.90
 ```
-There are currently two ways of solving this problem.
 ### Property Return Type As Array
 If the parser detects an array in the property return type, it will split the values using space as delimeter.<br/>
 Example:
