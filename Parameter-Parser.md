@@ -1,4 +1,18 @@
 ## Execution Groups
+The parameters are grouped in execution groups. The execution groups are invoked sequentially depending on their group index (Higher group index means lower priority).<br/>
+An execution group is marked _active_ if one of its associated parameter is called. Only execution groups with an active status are invoked.<br/>
+The class has to implement the _IExecutionGroup_ interface and has to be decorated with the _ExecutionGroupAttribute_ attribute.
+```cs
+    [ExecutionGroup("Installation", 2)]
+    public sealed class InstallationExecutionGroup : IExecutionGroup
+    {
+    ...
+        public void Execute(ParameterParser parser)
+        {
+        ...
+        }
+    }
+```
 ## Default Parameter
 The default parameter is the default behaviour of the application if no parameter or an unknown set of values without a parameter key are passed to the program. <br/>
 For example: program.exe C:\temp\hello.txt<br/>
