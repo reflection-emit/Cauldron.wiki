@@ -161,11 +161,16 @@ $mm$ - Replaced by \n!!executableName -parameterKey
 $me$ - Replaced by executableName
 $pm$ - Replaced by parameterKey
 ```
-A description paragraph can be highlighted by adding _!!_ at the beginning of the line.
+Example:
+```cs
+[Parameter("Creates a backup of the hosts file. Requires the full path of the back-up target directory.$mm$ [Directory]$ux$ C:\\Temp", "backup", "B")]
 ```
+![](https://github.com/reflection-emit/Cauldron/blob/master/images/ParameterParser2.GIF)
+A description paragraph can be highlighted by adding _!!_ at the beginning of the line.
+```cs
 [Parameter("Removes the scheduled task if exist.\n!!Be careful!", "remove-task", "R")]
 ```
-
+![](https://github.com/reflection-emit/Cauldron/blob/master/images/ParameterParser1.GIF)
 ## Help Page
 ## Localization
 ## Example
