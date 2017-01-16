@@ -173,7 +173,7 @@ A description paragraph can be highlighted by adding _!!_ at the beginning of th
 ![](https://github.com/reflection-emit/Cauldron/blob/master/images/ParameterParser1.GIF)
 ## Help Page
 The help page is automatically shown if an exception is raised during execution.<br/>
-An Example of the help page:
+An example of the help page:
 ![](https://github.com/reflection-emit/Cauldron/blob/master/images/ParameterParser3.GIF)
 ## Localization
 ## Example
