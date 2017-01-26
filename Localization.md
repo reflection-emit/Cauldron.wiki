@@ -57,6 +57,9 @@ _Locale_ adds a * to the end of the string if it was unable to find the key in a
 
             [YamlProperty("th")]
             public string Thai { get; set; }
+
+            [YamlProperty("key")]
+            public string Key { get; set; }
         }
     }
 ```
