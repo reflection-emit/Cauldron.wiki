@@ -176,4 +176,28 @@ The help page is automatically shown if an exception is raised during execution.
 An example of the help page:
 ![](https://github.com/reflection-emit/Cauldron/blob/master/images/ParameterParser3.GIF)
 ## Localization
+The localization is based on Cauldron.Localization and it only requires and implementation of the _ILocalizationSource_ interface. See [Localization](https://github.com/reflection-emit/Cauldron/wiki/Localization) for more information.<br/>
+The parser will automatically interprete the description in the _ExecutionGroupAttribute_ and the _ParameterAttribute_ as a key in the localization table.<br/>
+In the following example the parser will look-up for the _mainGroupDescription_ key in the dictionary and will output its value instead of the "mainGroupDescription" string.
+```cs
+[ExecutionGroup("mainGroupDescription")]
+public class MainExecutionGroup
+{
+...
+}
+```
+Same in this case. The parser will look-up for _analyseFileDescription_ in the dictionary.
+```cs
+[Parameter("analyseFileDescription", "analyse", "A")]
+public string AnalyseFile {get; set;}
+```
+The strings in the help page can be localized as well. The following keys has to be available in localization source otherwise only their keys are displayed.
+- application-name
+- version
+- description
+- product-name
+- publisher
+- usage-example
+- mandatory
+
 ## Example
