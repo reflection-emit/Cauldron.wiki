@@ -1,4 +1,4 @@
-Currently there are two types of method interceptors; IMethodInterceptor and ILockableMethodInterceptor. Both interceptors are implemented needs to be implemented as an Attribute.
+Currently there are two types of method interceptors; _IMethodInterceptor_ and _ILockableMethodInterceptor_. Both interceptors are implemented needs to be implemented as an Attribute.
 ## Example:
 The interceptor attribute implementation.
 ```c#
@@ -41,7 +41,7 @@ What gets compiled.
     public class SampleClass
     {
         [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-        private MethodBase<SampleMethod> k_methodbase0;
+        private MethodBase <SampleMethod>k_methodbase0;
 
         public void SampleMethod()
         {
@@ -55,7 +55,7 @@ What gets compiled.
 
             try
             {
-                interceptorAttribute.OnEnter(typeof(SampleClass), this, this.<SampleMethod> k_methodbase0, values);
+                interceptorAttribute.OnEnter(typeof(SampleClass), this, this.<SampleMethod>k_methodbase0, values);
                 Debug.WriteLine("Blablablablablabla");
             }
             catch (Exception e)
