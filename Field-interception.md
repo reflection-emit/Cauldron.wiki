@@ -1,0 +1,1 @@
+The [property interceptor](https://github.com/reflection-emit/Cauldron/wiki/Property-interception) can also be used to intercept _private_ fields. The field is then converted into a property in which the interceptors are applied.
