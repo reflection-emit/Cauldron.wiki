@@ -1,4 +1,5 @@
-Welcome to the Cauldron wiki!
+# Welcome to the Cauldron wiki!
+![Cauldron Logo](https://raw.githubusercontent.com/reflection-emit/Cauldron/master/cauldron2.png)
 
 # Interception
 - [Method Interception](https://github.com/reflection-emit/Cauldron/wiki/Method-interception)
