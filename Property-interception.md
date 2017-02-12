@@ -106,3 +106,34 @@ What gets compiled:
         }
     }
 ```
+Types that implements the IEnumerable<> interface will also have a specialized implementation in the setter action method.<br/>
+For example in the case of the following:
+```c#
+    [PropertyInterceptor]
+    public List<string> Property { get; set; }
+```
+This is whats gets compiled for the setter action:
+```c#
+    private void <Property>m_setteraction(object value)
+    {
+        this.<Property>k__BackingField.TryDispose();
+
+        if (value == null)
+        {
+            this.<Property>k__BackingField = null;
+        }
+        else if (value is List<string>)
+        {
+            this.<Property>k__BackingField = (value as List<string>);
+        }
+        else
+        {
+            if (this.<Property>k__BackingField == null)
+            {
+                this.<Property>k__BackingField = new List<string>();
+            }
+
+            this.<Property>k__BackingField.AddRange((value as IEnumerable).Cast<string>());
+        }
+    }
+```
