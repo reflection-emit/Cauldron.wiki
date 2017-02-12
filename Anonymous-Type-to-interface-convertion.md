@@ -1,6 +1,6 @@
 In some special cases (e.g. unit tests) it may be required to convert an anonymous type to a type that implements a certain interface. The _CreateObject<T>(object)_ extension (**Cauldron.Activator**) offers this functionality.<br/>
-To achieve this a new type is weaved into your assembly.
-# Example:
+To achieve this a new type is weaved into your assembly.<br/>
+Example:
 ```c#
     private static void Main(string[] args)
     {
@@ -8,7 +8,7 @@ To achieve this a new type is weaved into your assembly.
         Console.WriteLine(sample.Name);
     }
 ```
-# What gets compiled:
+What gets compiled:
 ```c#
     private static void Main(string[] args)
     {
